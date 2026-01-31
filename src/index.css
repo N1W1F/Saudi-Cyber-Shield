@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --color-saudi-green: #7000FF;
+  /* Deep Alien Purple */
+  --color-saudi-accent: #00FFFF;
+  /* Cyan Neon */
+  --color-void-black: #020005;
+  /* Deep Space Black */
+  --color-carbon: #0a0510;
+  /* Dark Purple Tint */
+  --color-alert-gold: #FFD700;
+  --color-alert-red: #FF0055;
+  /* Neon Red/Pink */
+
+  --font-orbitron: 'Orbitron', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  --animate-scan-line: scan 8s linear infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-glitch: glitch 0.2s linear;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes scan {
+    0% {
+      transform: translateY(-100%);
+      opacity: 0.5;
+    }
+
+    50% {
+      opacity: 0.2;
+    }
+
+    100% {
+      transform: translateY(100vh);
+      opacity: 0.5;
+    }
+  }
+
+  @keyframes float {
+    0% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+
+    100% {
+      transform: translateY(0px);
+    }
+  }
+
+  @keyframes glitch {
+    0% {
+      transform: translate(0);
+    }
+
+    20% {
+      transform: translate(-2px, 2px);
+    }
+
+    40% {
+      transform: translate(-2px, -2px);
+    }
+
+    60% {
+      transform: translate(2px, 2px);
+    }
+
+    80% {
+      transform: translate(2px, -2px);
+    }
+
+    100% {
+      transform: translate(0);
+    }
+  }
+}
+
+/* Custom Utilities */
+@utility text-glow {
+  text-shadow: 0 0 10px rgba(0, 108, 53, 0.8), 0 0 20px rgba(0, 108, 53, 0.4);
+}
+
+@utility box-glow {
+  box-shadow: 0 0 15px rgba(0, 108, 53, 0.2), inset 0 0 20px rgba(0, 108, 53, 0.1);
+}
+
+@utility scrollbar-hide {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility glass-panel {
+  @apply bg-black/60 backdrop-blur-xl border border-saudi-green/30;
+  box-shadow: 0 0 15px rgba(112, 0, 255, 0.1);
+}
+
+/* Base Styles */
+@layer base {
+  body {
+    background-color: var(--color-void-black);
+    color: white;
+    overflow: hidden;
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #006C35;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #90EE90;
+}
